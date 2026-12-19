@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A–Z List – Student Contact Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <h1>Students A–Z</h1>
+      <p>All sample students sorted alphabetically by name, with a heading for each starting letter.</p>
+      <div id="tableArea"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    // Copy the array, then sort by name (localeCompare handles alphabetical order)
+    const sorted = [...students].sort((a, b) => a.name.localeCompare(b.name));
+
+    let body = "";
+    let lastLetter = "";
+    sorted.forEach(s => {
+      const letter = s.name[0].toUpperCase();
+      if (letter !== lastLetter) {
+        body += `<tr><td class="letter-row" colspan="7">${letter}</td></tr>`;
+        lastLetter = letter;
+      }
+      body += rowHTML(s);
+    });
+
+    document.getElementById("tableArea").innerHTML =
+      `<div class="table-wrap"><table>${TABLE_HEAD}<tbody>${body}</tbody></table></div>`;
+  </script>
+</body>
+</html>

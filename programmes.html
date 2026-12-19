@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>By Programme – Student Contact Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <h1>Students by Programme</h1>
+      <p>Students grouped by programme. Use the links to view a specific academic year in the directory.</p>
+      <div id="groups"></div>
+
+      <h2>View Students from a Selected Academic Year</h2>
+      <p id="yearLinks"></p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    // Requirement 8: group by programme
+    document.getElementById("groups").innerHTML = programmes.map(p => {
+      const list = students.filter(s => s.programme === p);
+      return `<h2>${p} <small style="color:#5d6b7a;font-weight:400">(${list.length} students)</small></h2>${tableHTML(list)}`;
+    }).join("");
+
+    // Requirement 18: quick links to view each academic year
+    document.getElementById("yearLinks").innerHTML = years.map(y =>
+      `<a class="btn" href="directory.html?year=${y}">Year ${y}</a> `
+    ).join("");
+  </script>
+</body>
+</html>

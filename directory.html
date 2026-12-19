@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directory – Student Contact Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <h1>Student Directory</h1>
+      <p>Search by name, or narrow the list by programme and academic year.</p>
+
+      <div class="controls">
+        <div class="control">
+          <label for="search">Search by name</label>
+          <input type="text" id="search" placeholder="e.g. Ananya">
+        </div>
+        <div class="control">
+          <label for="programme">Programme</label>
+          <select id="programme"><option value="">All programmes</option></select>
+        </div>
+        <div class="control">
+          <label for="year">Academic year</label>
+          <select id="year"><option value="">All years</option></select>
+        </div>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+
+      <p class="result-count" id="count"></p>
+      <div id="tableArea"></div>
+      <p class="empty" id="empty" style="display:none">No students match your search. Try a different name or reset the filters.</p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const searchBox = document.getElementById("search");
+    const progSelect = document.getElementById("programme");
+    const yearSelect = document.getElementById("year");
+
+    // Fill the dropdowns from the data
+    programmes.forEach(p => progSelect.innerHTML += `<option value="${p}">${p}</option>`);
+    years.forEach(y => yearSelect.innerHTML += `<option value="${y}">Year ${y}</option>`);
+
+    // Read ?year=2 or ?programme=BCA from the URL (used by links on other pages)
+    const params = new URLSearchParams(location.search);
+    if (params.get("programme")) progSelect.value = params.get("programme");
+    if (params.get("year")) yearSelect.value = params.get("year");
+
+    function update() {
+      const text = searchBox.value.trim().toLowerCase();
+      const result = students.filter(s =>
+        s.name.toLowerCase().includes(text) &&
+        (progSelect.value === "" || s.programme === progSelect.value) &&
+        (yearSelect.value === "" || s.year === Number(yearSelect.value))
+      );
+      document.getElementById("count").textContent =
+        `Showing ${result.length} of ${students.length} students`;
+      document.getElementById("tableArea").innerHTML = result.length ? tableHTML(result) : "";
+      document.getElementById("empty").style.display = result.length ? "none" : "block";
+    }
+
+    [searchBox, progSelect, yearSelect].forEach(el => el.addEventListener("input", update));
+    document.getElementById("reset").addEventListener("click", () => {
+      searchBox.value = ""; progSelect.value = ""; yearSelect.value = ""; update();
+    });
+    update();
+  </script>
+</body>
+</html>

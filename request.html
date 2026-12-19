@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Correction – Student Contact Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <h1>Request a Correction</h1>
+      <p>If a sample record has a mistake, fill in this form. All fields marked * are required.</p>
+
+      <form id="correctionForm" novalidate>
+        <div class="field">
+          <label for="student">Student record *</label>
+          <select id="student"><option value="">-- Select a student --</option></select>
+          <div class="error" id="studentError"></div>
+        </div>
+
+        <div class="field">
+          <label for="yourName">Your name *</label>
+          <input type="text" id="yourName" placeholder="Your full name">
+          <div class="error" id="yourNameError"></div>
+        </div>
+
+        <div class="field">
+          <label for="yourEmail">Your email *</label>
+          <input type="email" id="yourEmail" placeholder="you@example.com">
+          <div class="error" id="yourEmailError"></div>
+        </div>
+
+        <div class="field">
+          <label for="fieldToFix">Field to correct *</label>
+          <select id="fieldToFix">
+            <option value="">-- Select a field --</option>
+            <option>Name</option><option>Student ID</option><option>Programme</option>
+            <option>Year</option><option>Email</option><option>Phone</option>
+          </select>
+          <div class="error" id="fieldToFixError"></div>
+        </div>
+
+        <div class="field">
+          <label for="newValue">Correct value *</label>
+          <input type="text" id="newValue" placeholder="What should it say?">
+          <div class="error" id="newValueError"></div>
+        </div>
+
+        <div class="field">
+          <label for="reason">Reason (at least 10 characters) *</label>
+          <textarea id="reason" rows="4"></textarea>
+          <div class="error" id="reasonError"></div>
+        </div>
+
+        <button class="btn" type="submit">Submit Request</button>
+      </form>
+
+      <div class="success-box" id="success"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const form = document.getElementById("correctionForm");
+    const studentSelect = document.getElementById("student");
+
+    students.forEach(s => studentSelect.innerHTML += `<option value="${s.id}">${s.name} (${s.studentId})</option>`);
+
+    // Pre-select the student if we came from a detail page (request.html?id=5)
+    const preId = new URLSearchParams(location.search).get("id");
+    if (preId) studentSelect.value = preId;
+
+    function showError(inputId, message) {
+      document.getElementById(inputId + "Error").textContent = message;
+      document.getElementById(inputId).classList.toggle("invalid", message !== "");
+      return message === "";   // true when the field is valid
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();   // stop the page reloading
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const v = id => document.getElementById(id).value.trim();
+
+      // Run every check (don't stop at the first failure)
+      const results = [
+        showError("student", v("student") ? "" : "Please select a student."),
+        showError("yourName", v("yourName").length >= 2 ? "" : "Please enter your name (at least 2 characters)."),
+        showError("yourEmail", emailPattern.test(v("yourEmail")) ? "" : "Please enter a valid email address."),
+        showError("fieldToFix", v("fieldToFix") ? "" : "Please choose the field to correct."),
+        showError("newValue", v("newValue") ? "" : "Please enter the correct value."),
+        showError("reason", v("reason").length >= 10 ? "" : "Please explain the reason (at least 10 characters).")
+      ];
+
+      if (results.every(Boolean)) {
+        const s = students.find(x => x.id === Number(v("student")));
+        const box = document.getElementById("success");
+        box.style.display = "block";
+        box.textContent = `Thank you, ${v("yourName")}. Your request to correct "${v("fieldToFix")}" for ${s.name} has been recorded (demo only – nothing is sent anywhere).`;
+        form.reset();
+        box.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  </script>
+</body>
+</html>

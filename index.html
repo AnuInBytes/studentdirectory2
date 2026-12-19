@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Contact Directory – Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Student Contact Directory</h1>
+      <p>A simple, searchable directory of sample student contact information. Browse every student, search by name, filter by programme or academic year, and request corrections to a record.</p>
+      <a class="btn" href="directory.html">Open the Directory</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <h2>Directory at a Glance</h2>
+      <!-- Requirement 16: total number of sample entries (filled by JavaScript) -->
+      <div class="grid" id="stats"></div>
+
+      <h2>Explore</h2>
+      <div class="grid">
+        <div class="card"><h3>📋 Full Directory</h3><p>Search by name and filter by programme or year.</p><a href="directory.html">Go to directory →</a></div>
+        <div class="card"><h3>🔤 A–Z List</h3><p>All students sorted alphabetically.</p><a href="alphabetical.html">View A–Z →</a></div>
+        <div class="card"><h3>🎓 By Programme</h3><p>Students grouped by their programme.</p><a href="programmes.html">View groups →</a></div>
+        <div class="card"><h3>ℹ️ Categories &amp; Fields</h3><p>What each directory field means.</p><a href="categories.html">Learn more →</a></div>
+        <div class="card"><h3>✏️ Request a Correction</h3><p>Spotted a mistake? Send a request.</p><a href="request.html">Open form →</a></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const stats = [
+      [students.length, "Total sample student entries"],
+      [programmes.length, "Programmes"],
+      [years.length, "Academic years"]
+    ];
+    document.getElementById("stats").innerHTML = stats.map(([n, label]) =>
+      `<div class="card stat"><div class="number">${n}</div><div class="label">${label}</div></div>`
+    ).join("");
+  </script>
+</body>
+</html>
